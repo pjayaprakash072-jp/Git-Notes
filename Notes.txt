@@ -21,22 +21,25 @@ git configuration
 
 git basic work flow (creating new project and uploadign to cloud(github))
 --------------------
-    1. Working Directory        |
+    1. Working Directory -------|
             |                   |
             |git init           |
             |git add            |
             |                   |
-    2. Staging area             |local (in own laptop)
+            V                   |
+    2. Staging area             | = local (in own laptop)
             |                   |
             | git commit        |
             |                   |
-    3. Local repository         |
-            |                   |
+            V                   |
+    3. Local repository --------|
+            |                   
             |git push
             |
-            |                   |
-    4. cloud repository         | cloud (online github website).
-                                |
+            |
+            V           --------|
+    4. cloud repository         | = cloud (online github website).
+                        --------|
 NOte : to get project from online to local system use ' git clone link'
 
 
@@ -79,3 +82,5 @@ Note:
         -> Go to Windows Credentials.
         -> delte git:https://github.com
             -> click down arrow and click remove.
+
+hello world checking the commit
