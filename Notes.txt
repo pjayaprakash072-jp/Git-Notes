@@ -85,4 +85,24 @@ Note:
 
 Creating access tocken:
 -----------------------
-creat toaken in git account profile --> settings --> 
+creat toaken in git account profile --> settings --> see the video. 
+
+
+
+Git cloning(How to provide access for others to work on git repo)
+-----------
+    -> use git clong url
+    ->navigate to folder 
+    -> use git log to see the history of the committed history 
+    -> use q to exit.
+    -> to get access to manage(modify ) two ways are there
+        -> use tocken 
+            -> colne should be done different way 
+            -> use git clone https://username@ git...as it is 
+                -> just add the username@ (owner)
+                -> at the time of pushing use the provided tocken to push.
+        -> use collarators -- settings --> collaborators --> add people --> paste the username/email there (whom u want to add as collaborator).
+            -> this will send the invite to that person through email.
+            -> the perosn have to accept to invite through email
+        
+      
