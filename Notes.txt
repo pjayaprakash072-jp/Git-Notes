@@ -43,6 +43,30 @@ NOte : to get project from online to local system use ' git clone link'
 Basic git commands 
     1. git status
     2. git init
-    3. git add 
+    3. git add
+        -> git add file1 file2 ....    - adding specific files
+        -> git add .                   - adding all files
+        -> git add -A                  - 
     4. git commit -m "message"
-    5. git log
+    5. git log -> will show the commits , commit id ......
+
+Note : to see all things what is happen use 'git show commitid'
+
+that will be seen when you create empty git repository 
+------------------------------------------------------
+Get started by creating a new file or uploading an existing file. We recommend every repository include a README, LICENSE, and .gitignore.
+
+…or create a new repository on the command line
+echo "# Git-Notes" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/poojarijayaprakash4/Git-Notes.git
+git push -u origin main
+
+
+…or push an existing repository from the command line
+git remote add origin https://github.com/poojarijayaprakash4/Git-Notes.git
+git branch -M main
+git push -u origin main
