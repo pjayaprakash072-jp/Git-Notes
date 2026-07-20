@@ -1,0 +1,48 @@
+GIT
+    -> git is an application called as ' Distrubuted version control system'
+    -> version control system that 'keeps the track of every change" you make. if you make a mistake, you can go back to older version.
+    -> installed on local system.
+GITHUB 
+    -> it is an website 
+    -> colud based
+    -> store git repositories online.
+    -> used for project management & collaboration.
+
+git configuration 
+-----------------
+    -> to know the person  who is working by name and email.
+    -> to know all the attibutes(all levels) use 'git config --list'
+    1. system leverl
+    2. user level(global).
+        -> git config --global --list
+        -> git config --global user.name "name"
+        -> git config --global user.name "email@gmail.com"
+    3. repo level.
+
+git basic work flow (creating new project and uploadign to cloud(github))
+--------------------
+    1. Working Directory        |
+            |                   |
+            |git init           |
+            |git add            |
+            |                   |
+    2. Staging area             |local (in own laptop)
+            |                   |
+            | git commit        |
+            |                   |
+    3. Local repository         |
+            |                   |
+            |git push
+            |
+            |                   |
+    4. cloud repository         | cloud (online github website).
+                                |
+NOte : to get project from online to local system use ' git clone link'
+
+
+Basic git commands 
+    1. git status
+    2. git init
+    3. git add 
+    4. git commit -m "message"
+    5. git log
