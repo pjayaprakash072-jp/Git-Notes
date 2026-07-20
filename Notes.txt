@@ -72,4 +72,10 @@ git branch -M main
 git push -u origin main
 
 
-
+Note:
+    -> to push files into another git accoutn 
+    -> delete credential
+        -> open Credential Manager in laptop   
+        -> Go to Windows Credentials.
+        -> delte git:https://github.com
+            -> click down arrow and click remove.
