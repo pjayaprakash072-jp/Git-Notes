@@ -142,3 +142,12 @@ README.md (it will show the preview of the project)
     -> it will also have simplified syntax
     
     
+
+Getting previous versions using  commit hast
+--------------------------------------------
+ -> to get commit_hast_id use 
+    -> git log --oneline -it will give the short id of all commits.
+ -> use git checkout commit_hash_id(7)
+
+
+
