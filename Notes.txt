@@ -128,9 +128,17 @@ Git ignore
     -> .gitignore
         -> (files) ignore specific file - Ex : Credential.txt....
         -> (files) ignore files with some extension - Ex : *.txt , *.mp4
+            -> suppouse u used *.txt but u want to consider "imp.txt" fole then use "!" to consider when u use *.txt in git 
+                -> example 
+                    -> *.txt - git ignore all files with extension
+                    -> !imp.txt - but it considers this file and ignore remaining.
         -> (folders) ignore specific folder
             Ex: 
                 type 1: /nodemodulres - "/" in front this will work on root folder like where the git is initialized.
                 type 2: temp/ - "/" last of file namethis will work any place in the project.
 
-
+README.md (it will show the preview of the project)
+    -> md stands for markdown
+    -> it will also have simplified syntax
+    
+    
