@@ -117,4 +117,20 @@ push opetation is used to:
         -> clone exinstin repo to local 
         -> upload new project to github...
 
+Git ignore
+----------
+    -> create .gitignore file in root folder
+    -> used when you want the git should not track that files and not to uploaded in the remote(git hub);
+    -> examples
+        -> log files 
+        -> api keys/credentials file
+        -> libraries/dependencies
+    -> .gitignore
+        -> (files) ignore specific file - Ex : Credential.txt....
+        -> (files) ignore files with some extension - Ex : *.txt , *.mp4
+        -> (folders) ignore specific folder
+            Ex: 
+                type 1: /nodemodulres - "/" in front this will work on root folder like where the git is initialized.
+                type 2: temp/ - "/" last of file namethis will work any place in the project.
+
 
