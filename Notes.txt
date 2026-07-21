@@ -109,9 +109,12 @@ Pull vs push
 ------------
 Pull operation is used to:
     -> get repo(Working project where all collaborators ... working) form remote to local
+    -> use the command git pull
 push opetation is used to:
     -> putting the local (changed files) to remote like github ...
 
     Establishing the connection b/w  remote & local repo
         -> clone exinstin repo to local 
         -> upload new project to github...
+
+
