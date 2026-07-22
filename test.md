@@ -36,3 +36,6 @@
 | 1| 2 |  
 
 ``` hello world in back ticks what ever u write here will appere there as it is specilly used to display codes ...```
+
+
+``` checking git push```

@@ -149,5 +149,7 @@ Getting previous versions using  commit hast
     -> git log --oneline -it will give the short id of all commits.
  -> use git checkout commit_hash_id(7)
 
+ 
+
 
 
