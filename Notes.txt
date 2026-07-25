@@ -55,7 +55,7 @@ Basic git commands
 
 Note : to see all things what is happen use 'git show commitid'
 
-that will be seen when you create empty git repository 
+this will be seen when you create empty git repository 
 ------------------------------------------------------
 Get started by creating a new file or uploading an existing file. We recommend every repository include a README, LICENSE, and .gitignore.
 
@@ -165,6 +165,19 @@ git revert
         -> git revert commit_id --no--edit  - this will make new commit with the same commit msg of reverted oneline
 
         -> git revert <commit1> <commit2> <commit3> ..  - this will revert more commits.
+
+
+git reset: it should be used before pushing to remote.
+---------
+    -> it is used to MOVE the HEAD  pointer to a specific commit , it deletes only commit histor above the HEAD and code is not changed still present in vs code(working directory).
+    -> syntax:
+        -> git reset commit_hash_id
+                    or
+        -> git reset HEAD~number
+                    or
+        -> git reset --soft commit_id  - this will move HEAD to commit id and the codes of above head to staging area.
+                [caution]
+        -> git reset --hard commit_id - this will move HEAD to commit id and remove all commit history and their code avove the HEAD.
 
 
 
