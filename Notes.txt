@@ -161,7 +161,11 @@ git revert
         -> git revert HEAD     - HEAD is the recent commit 
                 or
         -> git revert HEAD~number - this will help to revert previous commit for ex HEAD~1 means second commit that is below the HEAD(redent)
-        
+
+        -> git revert commit_id --no--edit  - this will make new commit with the same commit msg of reverted oneline
+
+        -> git revert <commit1> <commit2> <commit3> ..  - this will revert more commits.
+
 
 
 
