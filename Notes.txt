@@ -180,7 +180,29 @@ git reset: it should be used before pushing to remote.
         -> git reset --hard commit_id - this will move HEAD to commit id and remove all commit history and their code avove the HEAD.
 
 
+git branches:
+------------
+    -> default branch in git is main / master.
+    -> Branches allow developers to work on different features, bug fixes, or experiments simultaneously without disturbing main code.
+    -> each branch represents a distinct line of development.
 
+    -> syntax:
+        -> git branch - to see list of branches
+        [create new branch]
+            -> git branch <branch_name> - to create new branch. the code is above this branch is common(main code).
+        [move to new branch]
+            -> git checkout <branch_name> - to move to branch and start new development.
+        [create and move to new branch]
+            -> git checkout -b <branch_name> - to create new branch and move to it.
+        [merging]
+            ->git merge <branch_name> - merge in current branch with provided branch 
+                ex
+                    -> suppouse u are in main branch and used git merge dev
+                    -   > it will merge dev to main branch.
+        [delete branch]
+            -> git branch -d dev - it will merge to currect branch and delete the provided branch (here dev).
+            [caution]
+                -> git branch -D dev - it will merge to currect branch and delete the provided branch (here dev).
 
  
 
