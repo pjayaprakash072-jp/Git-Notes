@@ -145,11 +145,24 @@ README.md (it will show the preview of the project)
 
 Getting previous versions using  commit hast
 --------------------------------------------
+ -> use git checkout commit_hash_id(7)
  -> to get commit_hast_id use 
     -> git log --oneline -it will give the short id of all commits.
- -> use git checkout commit_hash_id(7)
 
- --> learn branch there.
+git reset vs revert
+-------------------
+
+git revert
+==========
+    ->it is used to undo(cancel) changes in specific commit while not changing the commmit history.
+    -> syntax
+        -> git revert commit_hash_id
+                or
+        -> git revert HEAD     - HEAD is the recent commit 
+                or
+        -> git revert HEAD~number - this will help to revert previous commit for ex HEAD~1 means second commit that is below the HEAD(redent)
+        
+
 
 
  
