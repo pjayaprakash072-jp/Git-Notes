@@ -206,6 +206,6 @@ git branches:
 
  
 
-learn git conflicts
--------------------
+learn git conflicts && git without commands 
+-------------------------------------------
 
