@@ -1,0 +1,369 @@
+```text
+========================================================================================================================
+                              GIT SUBTREE – SCENARIO-BASED GUIDE FOR FOODSTACK
+========================================================================================================================
+
+WHAT IS GIT SUBTREE?
+
+Git Subtree allows us to manage an independent Git repository inside a folder of another Git repository.
+
+Example:
+
+Central Repository:
+FoodStack/MicroServices/
+|
+|-- Auth_Service/
+|-- User_Service/
+|-- Vendor_Service/
+|-- Manager_Service/
+|-- Api_Gateway/
+|-- docker-compose.yml
+
+Each microservice can have:
+1. Its own separate GitHub repository.
+2. Its own branch.
+3. Its own development history.
+4. Its own development workflow.
+
+Git Subtree helps synchronize code between the central repository and separate repositories.
+
+
+========================================================================================================================
+SCENARIO 1: CREATE A NEW MICROSERVICE DIRECTLY INSIDE THE CENTRAL REPOSITORY
+========================================================================================================================
+
+SITUATION:
+You want to create a new Notification_Service directly inside the central repository.
+You do not have a separate GitHub repository for it yet.
+
+| COMMAND                                               | PURPOSE                                      | EXAMPLE / RESULT                                      |
+|-------------------------------------------------------|----------------------------------------------|-------------------------------------------------------|
+| cd /d D:\PROJECTS\FoodStack\MicroServices             | Open the central repository.                 | Enter MicroServices/ directory.                       |
+| git status                                            | Check repository status.                     | Check uncommitted changes.                            |
+| mkdir Notification_Service                            | Create a new service folder.                 | Creates Notification_Service/.                        |
+| cd Notification_Service                               | Enter the new folder.                        | Start creating the application.                       |
+| npm init -y                                           | Initialize a Node.js project.                | Creates package.json.                                 |
+| cd ..                                                 | Return to central repository root.           | Back to MicroServices/.                               |
+| git add Notification_Service/                         | Stage Notification Service files.            | Selects service files for commit.                     |
+| git commit -m "feat: add notification service"        | Save changes in Git history.                 | Creates a new commit.                                 |
+| git push origin main                                  | Upload central repository changes.           | Notification_Service appears on GitHub.               |
+
+
+========================================================================================================================
+SCENARIO 2: IMPORT AN EXISTING MICROSERVICE INTO THE CENTRAL REPOSITORY
+========================================================================================================================
+
+SITUATION:
+You already have a separate Auth Service GitHub repository.
+Now you want to import its complete source code into MicroServices using Git Subtree.
+
+| COMMAND                                               | PURPOSE                                      | EXAMPLE / RESULT                                      |
+|-------------------------------------------------------|----------------------------------------------|-------------------------------------------------------|
+| cd /d D:\PROJECTS\FoodStack\MicroServices             | Open the central repository.                 | Enter MicroServices/.                                 |
+| git status                                            | Check working tree.                          | Ensure no uncommitted changes interfere.              |
+| git remote add auth <AUTH_REPO_URL>                   | Connect separate Auth repository.            | auth becomes its remote nickname.                     |
+| git remote -v                                         | Verify remote repository URLs.               | Displays Auth repository URL.                         |
+| git fetch auth                                        | Download remote branch information.          | Fetches Auth repository history.                      |
+| git branch -a                                         | Display all available branches.              | Find remotes/auth/auth-dev.                           |
+| git subtree add --prefix=Auth_Service auth auth-dev   | Import Auth repository into central.         | Creates/populates Auth_Service/.                      |
+| git push origin main                                  | Publish central repository changes.          | Auth Service appears on central GitHub.               |
+
+UNDERSTANDING THE MAIN COMMAND:
+
+| COMMAND PART                    | PURPOSE                                      | EXAMPLE / RESULT                                      |
+|---------------------------------|----------------------------------------------|-------------------------------------------------------|
+| git subtree                     | Use Git Subtree functionality.               | Start subtree operation.                              |
+| add                             | Import repository for the first time.        | Add Auth Service.                                     |
+| --prefix=Auth_Service           | Specify destination folder.                  | Store code inside Auth_Service/.                      |
+| auth                            | Specify external remote nickname.            | Use Auth repository.                                  |
+| auth-dev                        | Specify source branch.                       | Import code from auth-dev.                            |
+
+FULL COMMAND:
+
+git subtree add --prefix=Auth_Service auth auth-dev
+
+
+========================================================================================================================
+SCENARIO 3: UPDATE CENTRAL REPOSITORY FROM SEPARATE MICROSERVICE REPOSITORY
+========================================================================================================================
+
+SITUATION:
+You are working inside Auth_Service_Dev.
+You added a login API or modified authentication logic.
+Now you want those changes inside MicroServices/Auth_Service.
+
+DIRECTION: SEPARATE REPOSITORY ---------------> CENTRAL REPOSITORY
+
+| LOCATION           | COMMAND                                                | PURPOSE / EXAMPLE                                      |
+|--------------------|--------------------------------------------------------|--------------------------------------------------------|
+| Separate Auth repo | cd /d D:\PROJECTS\FoodStack\Auth_Service_Dev           | Open separate Auth repository.                         |
+| Separate Auth repo | git status                                             | Check modified files.                                  |
+| Separate Auth repo | git add .                                              | Stage Auth Service changes.                            |
+| Separate Auth repo | git commit -m "feat: add login API"                    | Save login API changes.                                |
+| Separate Auth repo | git push origin auth-dev                               | Upload changes to separate GitHub repository.          |
+| Central repo       | cd /d D:\PROJECTS\FoodStack\MicroServices              | Open central repository.                               |
+| Central repo       | git subtree pull --prefix=Auth_Service auth auth-dev   | Bring latest Auth changes into central folder.         |
+| Central repo       | git push origin main                                   | Publish updated central repository.                    |
+
+UNDERSTANDING THE MAIN COMMAND:
+
+| COMMAND PART                    | PURPOSE                                      | EXAMPLE / RESULT                                      |
+|---------------------------------|----------------------------------------------|-------------------------------------------------------|
+| git subtree                     | Use subtree functionality.                   | Start subtree operation.                              |
+| pull                            | Bring changes from external repository.      | Get latest Auth changes.                              |
+| --prefix=Auth_Service           | Specify folder to update.                    | Update Auth_Service/.                                 |
+| auth                            | Specify external remote nickname.            | Connect to Auth repository.                           |
+| auth-dev                        | Specify source branch.                        | Get changes from auth-dev.                            |
+
+FULL COMMAND:
+
+git subtree pull --prefix=Auth_Service auth auth-dev
+
+EXAMPLE:
+You added a login API in Auth_Service_Dev.
+After subtree pull, that login API will also be available in MicroServices/Auth_Service/.
+
+
+========================================================================================================================
+SCENARIO 4: UPDATE SEPARATE MICROSERVICE REPOSITORY FROM CENTRAL REPOSITORY
+========================================================================================================================
+
+SITUATION:
+You directly modified Auth Service inside the central repository.
+For example, you updated JWT middleware.
+Now you want the same changes inside Auth_Service_Dev.
+
+DIRECTION: CENTRAL REPOSITORY ---------------> SEPARATE REPOSITORY
+
+| LOCATION           | COMMAND                                                | PURPOSE / EXAMPLE                                      |
+|--------------------|--------------------------------------------------------|--------------------------------------------------------|
+| Central repo       | cd /d D:\PROJECTS\FoodStack\MicroServices              | Open central repository.                               |
+| Central repo       | Modify files inside Auth_Service/                      | Update JWT middleware, routes, etc.                    |
+| Central repo       | git status                                             | Check modified files.                                  |
+| Central repo       | git add Auth_Service/                                  | Stage only Auth Service changes.                       |
+| Central repo       | git commit -m "fix: update JWT middleware"             | Save JWT middleware changes.                           |
+| Central repo       | git subtree push --prefix=Auth_Service auth auth-dev   | Send Auth changes to separate repository.              |
+| Separate Auth repo | cd /d D:\PROJECTS\FoodStack\Auth_Service_Dev           | Open separate Auth repository.                         |
+| Separate Auth repo | git pull origin auth-dev                               | Download pushed changes into local Auth repository.    |
+
+UNDERSTANDING THE MAIN COMMAND:
+
+| COMMAND PART                    | PURPOSE                                      | EXAMPLE / RESULT                                      |
+|---------------------------------|----------------------------------------------|-------------------------------------------------------|
+| git subtree                     | Use subtree functionality.                   | Start subtree operation.                              |
+| push                            | Send central service changes externally.     | Push Auth Service changes.                            |
+| --prefix=Auth_Service           | Select the service folder.                   | Select Auth_Service/.                                 |
+| auth                            | Specify external remote nickname.            | Use Auth repository.                                  |
+| auth-dev                        | Specify destination branch.                  | Send changes to auth-dev.                             |
+
+FULL COMMAND:
+
+git subtree push --prefix=Auth_Service auth auth-dev
+
+
+========================================================================================================================
+SCENARIO 5: ADD ANOTHER EXISTING MICROSERVICE – USER SERVICE
+========================================================================================================================
+
+SITUATION:
+You already imported Auth Service.
+Now you have an independent User Service repository.
+You want to import it into the central repository.
+
+| COMMAND                                               | PURPOSE                                      | EXAMPLE / RESULT                                      |
+|-------------------------------------------------------|----------------------------------------------|-------------------------------------------------------|
+| cd /d D:\PROJECTS\FoodStack\MicroServices             | Open central repository.                     | Enter MicroServices/.                                 |
+| git remote add user <USER_REPO_URL>                   | Connect separate User repository.            | user becomes remote nickname.                         |
+| git fetch user                                        | Download remote branch information.          | Fetches User Service branches.                        |
+| git branch -a                                         | Check available branches.                    | Find remotes/user/user-dev.                           |
+| git subtree add --prefix=User_Service user user-dev   | Import User Service.                         | Creates/populates User_Service/.                      |
+| git push origin main                                  | Publish central repository changes.          | Auth and User services appear centrally.              |
+
+MICROSERVICE REMOTE MAPPING:
+
+| MICROSERVICE       | REMOTE NICKNAME | EXTERNAL BRANCH | CENTRAL FOLDER       |
+|--------------------|-----------------|-----------------|----------------------|
+| Auth Service       | auth            | auth-dev        | Auth_Service/        |
+| User Service       | user            | user-dev        | User_Service/        |
+| Vendor Service     | vendor          | vendor-dev      | Vendor_Service/      |
+| Manager Service    | manager         | manager-dev     | Manager_Service/     |
+| Payment Service    | payment         | payment-dev     | Payment_Service/     |
+
+
+========================================================================================================================
+SCENARIO 6: CHECK AND MANAGE CONNECTED EXTERNAL REPOSITORIES
+========================================================================================================================
+
+SITUATION:
+You have multiple microservices connected to the central repository.
+You want to inspect or modify their remote configurations.
+
+| COMMAND                                      | PURPOSE                                      | EXAMPLE / RESULT                                      |
+|----------------------------------------------|----------------------------------------------|-------------------------------------------------------|
+| git remote                                   | Lists configured remote names.               | Displays origin, auth, user, vendor, etc.             |
+| git remote -v                                | Displays remote names and URLs.              | Shows GitHub repository URLs.                         |
+| git remote add payment <URL>                 | Adds Payment Service remote.                 | payment becomes a remote nickname.                    |
+| git remote remove auth                       | Removes auth remote configuration.           | Removes local remote nickname, not GitHub repository. |
+| git remote rename user user-service          | Renames a remote nickname.                   | user becomes user-service.                            |
+| git remote set-url auth <NEW_URL>            | Changes an existing remote URL.              | Updates where auth points.                            |
+
+
+========================================================================================================================
+SCENARIO 7: CHECK REMOTE BRANCHES BEFORE IMPORTING OR SYNCHRONIZING
+========================================================================================================================
+
+SITUATION:
+You are unsure whether the Auth repository contains auth-dev.
+You want to inspect its branches before using Git Subtree.
+
+| COMMAND                                      | PURPOSE                                      | EXAMPLE / RESULT                                      |
+|----------------------------------------------|----------------------------------------------|-------------------------------------------------------|
+| git fetch auth                               | Retrieves remote branch information.         | Updates remote-tracking references.                   |
+| git branch                                   | Displays local branches.                     | Shows local main.                                     |
+| git branch -r                                | Displays remote-tracking branches.           | Shows auth/auth-dev.                                  |
+| git branch -a                                | Displays local and remote-tracking branches. | Shows all available branches.                         |
+| git log --oneline --all                      | Displays commits from available references.  | Inspect Auth commit history.                          |
+| git log --oneline --graph --all --decorate   | Displays commit graph and branch labels.     | Understand branch and commit relationships.           |
+
+
+========================================================================================================================
+SCENARIO 8: RESOLVE MERGE CONFLICTS DURING SUBTREE SYNCHRONIZATION
+========================================================================================================================
+
+SITUATION:
+You changed Auth_Service/src/middleware/auth.js in central.
+At the same time, another developer modified the same file in the separate Auth repository.
+When you execute subtree pull, Git cannot automatically combine both changes.
+
+| STEP | COMMAND / ACTION                                      | PURPOSE                                      | EXAMPLE / RESULT                                      |
+|------|-------------------------------------------------------|----------------------------------------------|-------------------------------------------------------|
+| 1    | git status                                            | Identify conflicting files.                  | Shows files with merge conflicts.                     |
+| 2    | Open the conflicting file in VS Code.                 | Review both versions.                        | Inspect both implementations.                         |
+| 3    | Edit and resolve conflict markers.                    | Combine or choose the correct code.          | Keep the correct implementation.                      |
+| 4    | git add Auth_Service/                                 | Stage resolved files.                        | Mark files as resolved.                               |
+| 5    | git status                                            | Verify conflict resolution.                  | No unmerged paths should remain.                      |
+| 6    | git commit -m "merge: resolve auth conflict"          | Complete merge if Git requires a commit.     | Creates the merge-resolution commit.                  |
+
+EXAMPLE OF A MERGE CONFLICT:
+
+<<<<<<< HEAD
+const tokenExpiry = "1h";
+=======
+const tokenExpiry = "7d";
+>>>>>>> auth/auth-dev
+
+MEANING:
+
+| CONFLICT MARKER | MEANING                                                        |
+|-----------------|----------------------------------------------------------------|
+| <<<<<<< HEAD    | Beginning of the current branch version.                       |
+| =======         | Separates current and incoming versions.                       |
+| >>>>>>> branch  | End of the incoming branch version.                            |
+
+IMPORTANT:
+Choose the correct implementation or combine both.
+Do not remove conflict markers without reviewing the code.
+
+NOTE:
+If Git is still in an active merge, complete it with the required merge command.
+Do not start another subtree operation before resolving the current one.
+
+
+========================================================================================================================
+SCENARIO 9: INSPECT CHANGES BEFORE COMMITTING
+========================================================================================================================
+
+SITUATION:
+You modified files inside the central repository.
+Before saving them, you want to review the changes.
+
+| COMMAND                                      | PURPOSE                                      | EXAMPLE / RESULT                                      |
+|----------------------------------------------|----------------------------------------------|-------------------------------------------------------|
+| git status                                   | Shows modified, staged and untracked files.  | Check which services have changes.                    |
+| git diff                                     | Displays unstaged changes.                   | Review Auth middleware modifications.                 |
+| git diff --cached                            | Displays staged changes.                     | Review changes ready for commit.                      |
+| git add Auth_Service/                        | Stages only Auth Service changes.            | Prepare Auth files for commit.                        |
+| git commit -m "fix: update auth validation"  | Saves staged changes.                        | Creates a commit.                                     |
+| git log --oneline -5                         | Displays latest five commits.                | Verify your latest commit.                            |
+
+
+========================================================================================================================
+SCENARIO 10: COMPLETE LIFECYCLE OF A MICROSERVICE USING GIT SUBTREE
+========================================================================================================================
+
+SITUATION:
+You create a service independently.
+Then you import it into the central repository.
+Later, you develop it in either repository and synchronize changes.
+
+| STAGE | COMMAND / ACTION                                      | PURPOSE                                      |
+|-------|-------------------------------------------------------|----------------------------------------------|
+| 1     | git init -b auth-dev                                  | Initialize independent Auth repository.      |
+| 2     | git add .                                             | Stage all project files.                     |
+| 3     | git commit -m "chore: initial auth service"           | Create initial commit.                       |
+| 4     | git remote add origin <AUTH_REPO_URL>                 | Connect separate GitHub repository.          |
+| 5     | git push -u origin auth-dev                           | Push initial code to GitHub.                 |
+| 6     | cd /d D:\PROJECTS\FoodStack\MicroServices             | Open central repository.                     |
+| 7     | git remote add auth <AUTH_REPO_URL>                   | Connect Auth repository to central.          |
+| 8     | git fetch auth                                        | Fetch Auth branch information.               |
+| 9     | git subtree add --prefix=Auth_Service auth auth-dev   | Import Auth into central repository.         |
+| 10    | git push origin main                                  | Publish central repository.                  |
+| 11    | git subtree pull --prefix=Auth_Service auth auth-dev  | Update central from separate repository.     |
+| 12    | git subtree push --prefix=Auth_Service auth auth-dev  | Update separate repository from central.     |
+
+
+========================================================================================================================
+FINAL REVISION – WHICH COMMAND SHOULD I USE?
+========================================================================================================================
+
+| SITUATION                                      | COMMAND TO REMEMBER                                    |
+|------------------------------------------------|--------------------------------------------------------|
+| Create a new folder                            | mkdir Auth_Service                                     |
+| Initialize a new Git repository                | git init -b auth-dev                                   |
+| Connect an external repository                 | git remote add auth <URL>                              |
+| Check connected repositories                   | git remote -v                                          |
+| Fetch external branches                        | git fetch auth                                         |
+| Display all branches                           | git branch -a                                          |
+| Import repository for the first time           | git subtree add --prefix=Auth_Service auth auth-dev    |
+| Update central from separate repository        | git subtree pull --prefix=Auth_Service auth auth-dev   |
+| Update separate from central repository        | git subtree push --prefix=Auth_Service auth auth-dev   |
+| Stage only Auth Service files                  | git add Auth_Service/                                  |
+| Save changes                                   | git commit -m "message"                                |
+| Push central repository                        | git push origin main                                   |
+| Pull latest changes in separate repository     | git pull origin auth-dev                               |
+| Inspect working tree                           | git status                                             |
+| Review unstaged changes                        | git diff                                               |
+| Review staged changes                          | git diff --cached                                      |
+| Inspect commit history                         | git log --oneline                                      |
+
+
+========================================================================================================================
+MOST IMPORTANT GIT SUBTREE CONCEPTS
+========================================================================================================================
+
+| OPERATION       | DIRECTION                    | PURPOSE                              |
+|-----------------|------------------------------|--------------------------------------|
+| subtree add     | Separate -> Central          | Import a service for the first time. |
+| subtree pull    | Separate -> Central          | Synchronize external changes.        |
+| subtree push    | Central -> Separate          | Synchronize central service changes. |
+| --prefix        | Selects a folder             | Identifies the microservice folder.  |
+| git fetch       | Remote -> Local references   | Downloads remote branch information. |
+| git remote      | Local configuration          | Manages external repository URLs.    |
+
+IMPORTANT POINTS:
+
+1. Each microservice can have its own independent GitHub repository.
+2. The central repository can contain all microservices.
+3. Every microservice can have its own remote nickname and branch.
+4. Subtree add is generally used only for the initial import.
+5. Subtree pull brings external changes into the central repository.
+6. Subtree push sends changes from the central folder to the external repository.
+7. Always commit your changes before synchronizing.
+8. Check the correct branch and remote before executing subtree commands.
+9. Resolve merge conflicts before continuing.
+10. Keep both repositories synchronized to avoid unnecessary conflicts.
+
+========================================================================================================================
+                              END OF GIT SUBTREE GUIDE
+========================================================================================================================
+```

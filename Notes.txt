@@ -1,51 +1,58 @@
-GIT
-    -> git is an application called as ' Distrubuted version control system'
-    -> version control system that 'keeps the track of every change" you make. if you make a mistake, you can go back to older version.
-    -> installed on local system.
-GITHUB 
-    -> it is an website 
-    -> colud based
-    -> store git repositories online.
-    -> used for project management & collaboration.
-
-git configuration 
------------------
-    -> to know the person  who is working by name and email.
-    -> to know all the attibutes(all levels) use 'git config --list'
-    1. system leverl
-    2. user level(global).
-        -> git config --global --list
-        -> git config --global user.name "name"
-        -> git config --global user.name "email@gmail.com"
-    3. repo level.
-
-git basic work flow (creating new project and uploadign to cloud(github))
---------------------
-    1. Working Directory -------|
-            |                   |
-            |git init           |
-            |git add            |
-            |                   |
-            V                   |
-    2. Staging area             | = local (in own laptop)
-            |                   |
-            | git commit        |
-            |                   |
-            V                   |
-    3. Local repository --------|
-            |                   
-            |git push
-            |
-            |
-            V           --------|
-    4. cloud repository         | = cloud (online github website).
-                        --------|
-NOte : to get project from online to local system use ' git clone link'
-
-
-Basic git commands 
+1. Introduction to Git and Githb 
+    GIT
+        -> git is an application called as ' Distrubuted version control system'
+        -> version control system that 'keeps the track of every change" you make. if you make a mistake, you can go back to older version.
+        -> installed on local system.
+    GITHUB 
+        -> it is an website 
+        -> colud based
+        -> store git repositories online.
+        -> used for project management & collaboration.
+                Git             |           Github
+    -------------------------------------------------- 
+    - Software                  | Cloud-based platform
+    - Installed locally         | Accessed online
+    - Tracks code changes       | Hosts Git repositories
+    - works offline             | Required internet for remote operations.
+    - Version control           | collaboration and project management.
+2. Git installation & configuration
+    - git ---version 
+    git configuration 
+    -----------------
+        -> to know the person  who is working by name and email.
+        -> to know all the attibutes(all levels) use 'git config --list'
+        1. system leverl
+        2. user level(global).
+            -> git config --global --list
+            -> git config --global user.name "name"
+            -> git config --global user.name "email@gmail.com"
+        3. repo level.
+3. Git repository Architecture
+    git basic work flow (creating new project and uploadign to cloud(github))
+    --------------------
+        1. Working Directory -------|
+                |                   |
+                |git init           |
+                |git add            |
+                |                   |
+                V                   |
+        2. Staging area             | = local (in own laptop)
+                |                   |
+                | git commit        |
+                |                   |
+                V                   |
+        3. Local repository --------|
+                |                   
+                |git push
+                |
+                |
+                V           --------|
+        4. cloud repository         | = cloud (online github website).
+                            --------|
+    NOte : to get project from online to local system use ' git clone link'
+4. Basid Git commands
     1. git status
-    2. git init
+    2. git init     Or git init -b main ( with dearult branch name instead "master" branch).
     3. git add
         -> git add file1 file2 ....    - adding specific files
         -> git add .                   - adding all files
@@ -53,44 +60,42 @@ Basic git commands
     4. git commit -m "message"
     5. git log -> will show the commits , commit id ......
 
-Note : to see all things what is happen use 'git show commitid'
+    Note : to see all things what is happen use 'git show commitid'
+5. Uploading new project ot github
+    this will be seen when you create empty git repository 
+    ------------------------------------------------------
+    Get started by creating a new file or uploading an existing file. We recommend every repository include a README, LICENSE, and .gitignore.
 
-this will be seen when you create empty git repository 
-------------------------------------------------------
-Get started by creating a new file or uploading an existing file. We recommend every repository include a README, LICENSE, and .gitignore.
-
-…or create a new repository on the command line
-echo "# Git-Notes" >> README.md
-git init
-git add README.md
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/poojarijayaprakash4/Git-Notes.git
-git push -u origin main
-
-
-…or push an existing repository from the command line
-git remote add origin https://github.com/poojarijayaprakash4/Git-Notes.git
-git branch -M main
-git push -u origin main
+    …or create a new repository on the command line
+    echo "# Git-Notes" >> README.md
+    git init
+    git add README.md
+    git commit -m "first commit"
+    git branch -M main
+    git remote add origin https://github.com/poojarijayaprakash4/Git-Notes.git
+    git push -u origin main
 
 
-Note:
-    -> to push files into another git accoutn 
-    -> delete credential
-        -> open Credential Manager in laptop   
-        -> Go to Windows Credentials.
-        -> delte git:https://github.com
-            -> click down arrow and click remove.
+    …or push an existing repository from the command line
+    git remote add origin https://github.com/poojarijayaprakash4/Git-Notes.git
+    git branch -M main
+    git push -u origin main
+
+
+    Note:
+        -> to push files into another git account 
+        -> delete credential
+            -> open Credential Manager in laptop   
+            -> Go to Windows Credentials.
+            -> delte git:https://github.com
+                -> click down arrow and click remove.
 
 Creating access tocken:
 -----------------------
 creat toaken in git account profile --> settings --> see the video. 
 
-
-
-Git cloning(How to provide access for others to work on git repo)
------------
+6. Cloning and Collaborating on github
+    Git cloning(How to provide access for others to work on git repo)
     -> use git clong url
     ->navigate to folder 
     -> use git log to see the history of the committed history 
@@ -105,20 +110,15 @@ Git cloning(How to provide access for others to work on git repo)
             -> this will send the invite to that person through email.
             -> the perosn have to accept to invite through email
         
-Pull vs push
-------------
-Pull operation is used to:
-    -> get repo(Working project where all collaborators ... working) form remote to local
-    -> use the command git pull
-push opetation is used to:
-    -> putting the local (changed files) to remote like github ...
-
-    Establishing the connection b/w  remote & local repo
-        -> clone exinstin repo to local 
-        -> upload new project to github...
-
-Git ignore
-----------
+7. Pull vs push vs fetch
+    --------------------
+    Pull operation is used to :- git pull origin <branch>
+        -> get repo(Working project where all collaborators ... working) form remote to local, as it is reflect in the local, all commit history... .
+    push opetation is used to: git push origin <branch>
+        -> putting the local (changed files) to remote like github ...
+    fetch : git fetch oringin <branch>
+        -> Download remote changes without integratign them, we integrate them usin "merge".
+8. .gitignore
     -> create .gitignore file in root folder
     -> used when you want the git should not track that files and not to uploaded in the remote(git hub);
     -> examples
@@ -136,52 +136,49 @@ Git ignore
             Ex: 
                 type 1: /nodemodulres - "/" in front this will work on root folder like where the git is initialized.
                 type 2: temp/ - "/" last of file namethis will work any place in the project.
-
-README.md (it will show the preview of the project)
+9. README.md (it will show the preview of the project)
     -> md stands for markdown
     -> it will also have simplified syntax
     
     
 
-Getting previous versions using  commit hast
+10. Getting previous versions using  commit hast
 --------------------------------------------
  -> use git checkout commit_hash_id(7)
  -> to get commit_hast_id use 
-    -> git log --oneline -it will give the short id of all commits.
+    -> git log --oneline  :- it will give the short id of all commits.
 
-git reset vs revert
--------------------
+11. reset vs revert
 
-git revert
-==========
-    ->it is used to undo(cancel) changes in specific commit while not changing the commmit history.
-    -> syntax
-        -> git revert commit_hash_id
-                or
-        -> git revert HEAD     - HEAD is the recent commit 
-                or
-        -> git revert HEAD~number - this will help to revert previous commit for ex HEAD~1 means second commit that is below the HEAD(redent)
-
-        -> git revert commit_id --no--edit  - this will make new commit with the same commit msg of reverted oneline
-
-        -> git revert <commit1> <commit2> <commit3> ..  - this will revert more commits.
-
-
-git reset: it should be used before pushing to remote.
----------
-    -> it is used to MOVE the HEAD  pointer to a specific commit , it deletes only commit histor above the HEAD and code is not changed still present in vs code(working directory).
-    -> syntax:
-        -> git reset commit_hash_id
+    git revert
+    ==========
+        ->it is used to undo(cancel) changes in specific commit while not changing the commmit history.
+        -> syntax
+            -> git revert commit_hash_id
                     or
-        -> git reset HEAD~number
+            -> git revert HEAD     - HEAD is the recent commit 
                     or
-        -> git reset --soft commit_id  - this will move HEAD to commit id and the codes of above head to staging area.
-                [caution]
-        -> git reset --hard commit_id - this will move HEAD to commit id and remove all commit history and their code avove the HEAD.
+            -> git revert HEAD~number - this will help to revert previous commit for ex HEAD~1 means second commit that is below the HEAD(redent)
+
+            -> git revert commit_id --no--edit  - this will make new commit with the same commit msg of reverted oneline
+
+            -> git revert <commit1> <commit2> <commit3> ..  - this will revert more commits.
 
 
-git branches:
-------------
+    git reset: it should be used before pushing to remote.
+    ---------
+        -> it is used to MOVE the HEAD  pointer to a specific commit , it deletes only commit histor above the HEAD and code is not changed still present in vs code(working directory).
+        -> syntax:
+            -> git reset commit_hash_id
+                        or
+            -> git reset HEAD~number
+                        or
+            -> git reset --soft commit_id  - this will move HEAD to commit id and the codes of above head to staging area.
+                    [caution]
+            -> git reset --hard commit_id - this will move HEAD to commit id and remove all commit history and their code avove the HEAD.
+
+
+12. git branches:
     -> default branch in git is main / master.
     -> Branches allow developers to work on different features, bug fixes, or experiments simultaneously without disturbing main code.
     -> each branch represents a distinct line of development.
@@ -204,8 +201,4 @@ git branches:
             [caution]
                 -> git branch -D dev - it will merge to currect branch and delete the provided branch (here dev).
 
- 
-
-learn git conflicts
--------------------
 

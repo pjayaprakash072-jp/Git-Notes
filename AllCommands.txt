@@ -1,0 +1,326 @@
+========================================================================================================================
+                              GIT COMMANDS – COMPLETE MASTER REFERENCE
+========================================================================================================================
+
+1. GIT STATUS AND INITIALIZATION
+
+  | COMMAND                                      | DESCRIPTION                                                | EXAMPLE                                      |
+  |----------------------------------------------|------------------------------------------------------------|----------------------------------------------|
+  | git status                                   | Displays current working directory and staging status.     | git status                                   |
+  | git status -s                                | Displays status in short format.                           | git status -s                                |
+  | git status --short                           | Same as git status -s.                                     | git status --short                           |
+  | git init                                     | Initializes a new Git repository.                          | git init                                     |
+  | git init -b main                             | Initializes a repository with main as initial branch.      | git init -b main                             |
+  | git init --initial-branch=main               | Same as above using long option.                           | git init --initial-branch=main               |
+  | git init --bare                              | Creates a repository without a working directory.          | git init --bare                              |
+ 
+2. GIT ADD – STAGING AREA
+
+  | COMMAND                                      | DESCRIPTION                                                | EXAMPLE                                      |
+  |----------------------------------------------|------------------------------------------------------------|----------------------------------------------|
+  | git add file1.js                             | Adds a specific file to the staging area.                  | git add app.js                               |
+  | git add file1.js file2.js                    | Adds multiple specified files to staging.                  | git add app.js server.js                     |
+  | git add .                                    | Stages new, modified and deleted files under current dir.  | git add .                                    |
+  | git add -A                                   | Stages all changes throughout the repository.              | git add -A                                   |
+  | git add --all                                | Same as git add -A.                                        | git add --all                                |
+  | git add -u                                   | Stages modifications and deletions of tracked files.       | git add -u                                   |
+  | git add -p                                   | Interactively selects individual changes to stage.         | git add -p                                   |
+  | git add *.java                               | Adds matching Java files in the current directory.         | git add *.java                               |
+
+3. GIT COMMIT
+
+  | COMMAND                                      | DESCRIPTION                                                | EXAMPLE                                      |
+  |----------------------------------------------|------------------------------------------------------------|----------------------------------------------|
+  | git commit -m "message"                      | Commits staged changes with the given message.             | git commit -m "Add login API"                |
+  | git commit                                   | Opens editor to enter a commit message.                    | git commit                                   |
+  | git commit -a -m "message"                   | Automatically stages tracked modifications and deletions,  | git commit -a -m "Fix login"                 |
+  |                                              | then creates a commit.                                     |                                              |
+  | git commit -am "message"                     | Short form of git commit -a -m.                            | git commit -am "Update API"                  |
+  | git commit --amend                           | Modifies the latest commit using staged changes/message.   | git commit --amend                           |
+  | git commit --amend -m "new message"          | Changes the latest commit message.                         | git commit --amend -m "Fix authentication"   |
+  | git commit --amend --no-edit                 | Adds staged changes to latest commit without changing msg. | git commit --amend --no-edit                 |
+  | git commit --allow-empty -m "message"        | Creates a commit without file changes.                     | git commit --allow-empty -m "Initial setup"  |
+
+4. GIT LOG – COMMIT HISTORY
+
+  | COMMAND                                      | DESCRIPTION                                                | EXAMPLE                                     |
+  |----------------------------------------------|------------------------------------------------------------|---------------------------------------------|
+  | git log                                      | Displays complete commit history.                          | git log                                     |
+  | git log --oneline                            | Displays commits in compact one-line format.               | git log --oneline                           |
+  | git log --oneline -2                         | Displays the latest two commits.                           | git log --oneline -2                        |
+  | git log --oneline -5                         | Displays the latest five commits.                          | git log --oneline -5                        |
+  | git log --graph                              | Displays commit history with branch/merge graph.           | git log --graph                             |
+  | git log --oneline --graph                    | Displays compact commit history with graph.                | git log --oneline --graph                   |
+  | git log --oneline --all                      | Displays commits from all branches.                        | git log --oneline --all                     |
+  | git log --oneline --graph --all              | Displays all branch histories graphically.                 | git log --oneline --graph --all             |
+  | git log --oneline --graph --all --decorate   | Displays graph with branch and tag names.                  | git log --oneline --graph --all --decorate  |
+  | git log --pretty=oneline                     | Displays full commit IDs and messages in one line.         | git log --pretty=oneline                    |
+  | git log --pretty=short                       | Displays compact commit information.                       | git log --pretty=short                      |
+  | git log --pretty=medium                      | Displays commit information in default medium format.      | git log --pretty=medium                     |
+  | git log --pretty=full                        | Displays author and committer information.                 | git log --pretty=full                       |
+  | git log --pretty=fuller                      | Displays detailed author, committer and dates.             | git log --pretty=fuller                     |
+  | git log --pretty=format:"%h - %an - %s"      | Displays short hash, author and commit message.            | git log --pretty=format:"%h - %an - %s"     |
+  | git log --author="Name"                      | Filters commits by author name.                            | git log --author="Prakash"                  |
+  | git log --since="2026-12-01"                 | Displays commits after the specified date.                 | git log --since="2026-12-01"                |
+  | git log --until="2026-12-15"                 | Displays commits before the specified date.                | git log --until="2026-12-15"                |
+  | git log --grep="login"                       | Searches commit messages containing a keyword.             | git log --grep="login"                      |
+  | git log -- file.js                           | Displays commits that modified a particular file.          | git log -- app.js                           |
+  | git log -p                                   | Displays commit history along with code changes.           | git log -p                                  |
+  | git log --stat                               | Displays changed files and insertion/deletion statistics.  | git log --stat                              |
+  | git log main..feature                        | Displays commits in feature not present in main.           | git log main..feature                       |
+
+5. GIT DIFF – COMPARE CHANGES
+
+  | COMMAND                                      | DESCRIPTION                                                | EXAMPLE                                      |
+  |----------------------------------------------|------------------------------------------------------------|----------------------------------------------|
+  | git diff                                     | Shows changes not yet staged.                              | git diff                                     |
+  | git diff --staged                            | Shows staged changes waiting to be committed.              | git diff --staged                            |
+  | git diff --cached                            | Same as git diff --staged.                                 | git diff --cached                            |
+  | git diff HEAD                                | Compares working directory and staging area with HEAD.     | git diff HEAD                                |
+  | git diff file.js                             | Shows changes in a particular file.                        | git diff app.js                              |
+  | git diff commit1 commit2                     | Compares two commits.                                      | git diff abc123 def456                       |
+  | git diff main feature                        | Compares two branches.                                     | git diff main feature                        |
+  | git diff --name-only                         | Displays only changed file names.                          | git diff --name-only                         |
+  | git diff --stat                              | Displays a summary of changes.                             | git diff --stat                              |
+
+6. GIT BRANCH – BRANCH MANAGEMENT
+
+  | COMMAND                                      | DESCRIPTION                                                | EXAMPLE                                      |
+  |----------------------------------------------|------------------------------------------------------------|----------------------------------------------|
+  | git branch                                   | Lists local branches.                                      | git branch                                   |
+  | git branch -a                                | Lists local and remote-tracking branches.                  | git branch -a                                |
+  | git branch -r                                | Lists remote-tracking branches.                            | git branch -r                                |
+  | git branch feature                           | Creates a new branch named feature.                        | git branch feature                           |
+  | git branch -m new-name                       | Renames the current branch.                                | git branch -m development                    |
+  | git branch -m old-name new-name              | Renames a specified local branch.                          | git branch -m old dev                        |
+  | git branch -d feature                        | Safely deletes a merged local branch.                      | git branch -d feature                        |
+  | git branch -D feature                        | Force deletes a local branch.                              | git branch -D feature                        |
+  | git switch main                              | Switches to the main branch.                               | git switch main                              |
+  | git switch -c feature                        | Creates and switches to a new branch.                      | git switch -c feature/login                  |
+  | git checkout main                            | Older command for switching branches.                      | git checkout main                            |
+  | git checkout -b feature                      | Creates and switches to a new branch.                      | git checkout -b feature                      |
+  | git push origin --delete feature             | Deletes a branch from the remote repository.               | git push origin --delete feature             |
+
+7. GIT MERGE
+
+  | COMMAND                                      | DESCRIPTION                                                | EXAMPLE                                      |
+  |----------------------------------------------|------------------------------------------------------------|----------------------------------------------|
+  | git merge feature                            | Merges feature into the currently checked-out branch.      | git merge feature                            |
+  | git merge --no-ff feature                    | Creates a merge commit even when fast-forward is possible. | git merge --no-ff feature                    |
+  | git merge --ff-only feature                  | Allows merging only if fast-forward is possible.           | git merge --ff-only feature                  |
+  | git merge --abort                            | Cancels an ongoing merge operation.                        | git merge --abort                            |
+  | git merge --continue                         | Continues merging after resolving and staging conflicts.   | git merge --continue                         |
+
+8. GIT REMOTE – REMOTE REPOSITORY
+
+  | COMMAND                                      | DESCRIPTION                                                | EXAMPLE                                                   |
+  |----------------------------------------------|------------------------------------------------------------|-----------------------------------------------------------|
+  | git remote                                   | Lists configured remote repository names.                  | git remote                                                |
+  | git remote -v                                | Displays remote names and their URLs.                      | git remote -v                                             |
+  | git remote add origin URL                    | Connects local repository to a remote named origin.        | git remote add origin https://github.com/user/repo.git    |
+  | git remote get-url origin                    | Displays the URL of origin.                                | git remote get-url origin                                 |
+  | git remote set-url origin URL                | Changes the remote repository URL.                         | git remote set-url origin https://github.com/user/new.git |
+  | git remote rename origin upstream            | Renames a remote.                                          | git remote rename origin upstream                         |
+  | git remote remove origin                     | Removes a remote from local configuration.                 | git remote remove origin                                  |
+ 
+9. GIT PUSH – UPLOAD CHANGES
+
+  | COMMAND                                      | DESCRIPTION                                                | EXAMPLE                                       |
+  |----------------------------------------------|------------------------------------------------------------|-----------------------------------------------|
+  | git push                                     | Pushes current branch to its configured upstream.          | git push                                      |
+  | git push origin main                         | Pushes local main branch to origin.                        | git push origin main                          |
+  | git push -u origin main                      | Pushes main and configures upstream tracking.              | git push -u origin main                       |
+  | git push --all origin                        | Pushes all local branches to origin.                       | git push --all origin                         |
+  | git push --tags                              | Pushes all local tags to remote.                           | git push --tags                               |
+  | git push --force                             | Force pushes and may overwrite remote history.             | git push --force                              |
+  | git push --force-with-lease                  | Force pushes only if remote reference has not changed.     | git push --force-with-lease                   |
+ 
+10. GIT PULL – DOWNLOAD AND INTEGRATE
+
+  | COMMAND                                      | DESCRIPTION                                                | EXAMPLE                                      |
+  |----------------------------------------------|------------------------------------------------------------|----------------------------------------------|
+  | git pull                                     | Fetches and integrates changes from configured upstream.   | git pull                                     |
+  | git pull origin main                         | Fetches and integrates remote main into current branch.    | git pull origin main                         |
+  | git pull --rebase                            | Fetches changes and rebases local commits on top.          | git pull --rebase                            |
+  | git pull --no-rebase                         | Fetches and integrates changes using merge.                | git pull --no-rebase                         |
+  | git pull --ff-only                           | Integrates only when fast-forward is possible.             | git pull --ff-only                           |
+
+11. GIT FETCH
+
+  | COMMAND                                      | DESCRIPTION                                                | EXAMPLE                                      |
+  |----------------------------------------------|------------------------------------------------------------|----------------------------------------------|
+  | git fetch                                    | Downloads remote updates without integrating them.         | git fetch                                    |
+  | git fetch origin                             | Fetches updates from origin.                               | git fetch origin                             |
+  | git fetch --all                              | Fetches updates from all configured remotes.               | git fetch --all                              |
+  | git fetch --prune                            | Fetches updates and removes stale remote references.       | git fetch --prune                            |
+  | git fetch origin main                        | Fetches a specific branch from origin.                     | git fetch origin main                        |
+
+12. GIT RESET
+
+  | COMMAND                                      | DESCRIPTION                                                | EXAMPLE                                      |
+  |----------------------------------------------|------------------------------------------------------------|----------------------------------------------|
+  | git reset                                    | Unstages all staged changes using mixed mode by default.   | git reset                                    |
+  | git reset file.js                            | Unstages a specific file.                                  | git reset app.js                             |
+  | git reset --soft HEAD~1                      | Moves back one commit while keeping changes staged.        | git reset --soft HEAD~1                      |
+  | git reset --mixed HEAD~1                     | Moves back one commit and unstages changes.                | git reset --mixed HEAD~1                     |
+  | git reset HEAD~1                             | Same as mixed reset by default.                            | git reset HEAD~1                             |
+  | git reset --hard HEAD~1                      | Moves back one commit and resets tracked files.            | git reset --hard HEAD~1                      |
+  | git reset --hard HEAD                        | Discards staged and unstaged tracked file changes.         | git reset --hard HEAD                        |
+
+  WARNING: --hard can permanently discard uncommitted tracked changes.
+
+13. GIT RESTORE
+
+  | COMMAND                                      | DESCRIPTION                                                  | EXAMPLE                                    |
+  |----------------------------------------------|--------------------------------------------------------------|--------------------------------------------|
+  | git restore file.js                          | Discards unstaged changes in a tracked file.                 | git restore app.js                         |
+  | git restore .                                | Discards unstaged changes in tracked files under current dir.| git restore .                              |
+  | git restore --staged file.js                 | Unstages a file but preserves its modifications.             | git restore --staged app.js                |
+  | git restore --staged .                       | Unstages all staged files under current directory.           | git restore --staged .                     |
+  | git restore --source=HEAD~1 file.js          | Restores a file from previous commit into working directory. | git restore --source=HEAD~1 app.js         |
+
+14. GIT REVERT
+
+  | COMMAND                                      | DESCRIPTION                                                | EXAMPLE                                      |
+  |----------------------------------------------|------------------------------------------------------------|----------------------------------------------|
+  | git revert HEAD                              | Creates a new commit reversing the latest commit.          | git revert HEAD                              |
+  | git revert commit-id                         | Reverses a particular commit using a new commit.           | git revert abc123                            |
+  | git revert --no-edit HEAD                    | Reverts latest commit without opening message editor.      | git revert --no-edit HEAD                    |
+  | git revert --abort                           | Aborts an ongoing revert operation.                        | git revert --abort                           |
+
+15. GIT STASH
+
+  | COMMAND                                      | DESCRIPTION                                                | EXAMPLE                                      |
+  |----------------------------------------------|------------------------------------------------------------|----------------------------------------------|
+  | git stash                                    | Temporarily saves tracked uncommitted changes.             | git stash                                    |
+  | git stash push -m "message"                  | Saves changes with a descriptive message.                  | git stash push -m "Login work"               |
+  | git stash -u                                 | Includes untracked files in the stash.                     | git stash -u                                 |
+  | git stash -a                                 | Includes untracked and ignored files.                      | git stash -a                                 |
+  | git stash list                               | Lists all saved stashes.                                   | git stash list                               |
+  | git stash show                               | Shows summary of latest stash.                             | git stash show                               |
+  | git stash show -p                            | Shows detailed changes stored in stash.                    | git stash show -p                            |
+  | git stash apply                              | Restores latest stash but keeps it saved.                  | git stash apply                              |
+  | git stash pop                                | Restores latest stash and removes it if successful.        | git stash pop                                |
+  | git stash apply stash@{1}                    | Applies a particular stash without deleting it.            | git stash apply "stash@{1}"                  |
+  | git stash drop                               | Deletes the latest stash.                                  | git stash drop                               |
+  | git stash clear                              | Deletes all saved stashes.                                 | git stash clear                              |
+   
+16. GIT TAG
+
+  | COMMAND                                      | DESCRIPTION                                                | EXAMPLE                                      |
+  |----------------------------------------------|------------------------------------------------------------|----------------------------------------------|
+  | git tag                                      | Lists all local tags.                                      | git tag                                      |
+  | git tag -a v1.0 -m "First release"           | Creates an annotated tag with a message.                   | git tag -a v1.0 -m "First release"           |
+  | git tag v1.0                                 | Creates a lightweight tag.                                 | git tag v1.0                                 |
+  | git show v1.0                                | Displays tag and associated commit information.            | git show v1.0                                |
+  | git tag -d v1.0                              | Deletes a local tag.                                       | git tag -d v1.0                              |
+  | git push origin v1.0                         | Pushes a particular tag to remote.                         | git push origin v1.0                         |
+  | git push origin --tags                       | Pushes all local tags to remote.                           | git push origin --tags                       |
+
+17. GIT CHERRY-PICK
+
+  | COMMAND                                      | DESCRIPTION                                                | EXAMPLE                                      |
+  |----------------------------------------------|------------------------------------------------------------|----------------------------------------------|
+  | git cherry-pick commit-id                    | Applies a particular commit to current branch.             | git cherry-pick abc123                       |
+  | git cherry-pick commit1 commit2              | Applies multiple selected commits.                         | git cherry-pick abc123 def456                |
+  | git cherry-pick --continue                   | Continues after resolving conflicts.                       | git cherry-pick --continue                   |
+  | git cherry-pick --abort                      | Cancels the current cherry-pick operation.                 | git cherry-pick --abort                      |
+
+18. GIT REBASE
+
+  | COMMAND                                      | DESCRIPTION                                                | EXAMPLE                                      |
+  |----------------------------------------------|------------------------------------------------------------|----------------------------------------------|
+  | git rebase main                              | Replays current branch commits on top of main.             | git rebase main                              |
+  | git rebase -i HEAD~3                         | Opens interactive rebase for last three commits.           | git rebase -i HEAD~3                         |
+  | git rebase --continue                        | Continues after resolving conflicts.                       | git rebase --continue                        |
+  | git rebase --abort                           | Cancels ongoing rebase.                                    | git rebase --abort                           |
+  | git rebase --skip                            | Skips current commit during rebase.                        | git rebase --skip                            |
+
+  INTERACTIVE REBASE OPTIONS:
+
+  | OPTION      | DESCRIPTION                                                 | EXAMPLE                                     |
+  |-------------|-------------------------------------------------------------|---------------------------------------------|
+  | pick        | Keeps the selected commit.                                  | pick abc123 Add login                       |
+  | reword      | Keeps commit but changes its message.                       | reword abc123 Add login                     |
+  | edit        | Stops to modify the selected commit.                        | edit abc123 Add login                       |
+  | squash      | Combines commit with previous commit and edits message.     | squash abc123 Fix login                     |
+  | fixup       | Combines commit with previous commit, discarding message.   | fixup abc123 Small fix                      |
+  | drop        | Removes the selected commit from history.                   | drop abc123 Temporary change                |
+
+  NOTE: Rebase rewrites commit history. Avoid rebasing shared commits without coordinating with the team.
+
+19. GIT CLEAN
+
+  | COMMAND                                      | DESCRIPTION                                                | EXAMPLE                                   |
+  |----------------------------------------------|------------------------------------------------------------|-------------------------------------------|
+  | git clean -n                                 | Previews untracked files that would be deleted.            | git clean -n                              |
+  | git clean -f                                 | Deletes untracked files.                                   | git clean -f                              |
+  | git clean -fd                                | Deletes untracked files and directories.                   | git clean -fd                             |
+  | git clean -fdn                               | Previews deletion of untracked files and directories.      | git clean -fdn                            |
+  | git clean -fdx                               | Deletes untracked and ignored files/directories.           | git clean -fdx                            |
+
+  WARNING: Always preview with git clean -n or git clean -fdn before deleting files.
+
+20. GIT SHOW AND INSPECTION
+
+  | COMMAND                                      | DESCRIPTION                                                | EXAMPLE                                    |
+  |----------------------------------------------|------------------------------------------------------------|--------------------------------------------|
+  | git show                                     | Displays details of latest commit.                         | git show                                   |
+  | git show commit-id                           | Displays details of a particular commit.                   | git show abc123                            |
+  | git show --stat                              | Displays summary of files changed in latest commit.        | git show --stat                            |
+  | git blame file.js                            | Shows last commit and author responsible for each line.    | git blame app.js                           |
+  | git ls-files                                 | Lists files tracked by Git.                                | git ls-files                               |
+  | git ls-files --others --exclude-standard     | Lists untracked, non-ignored files.                        | git ls-files --others --exclude-standard   |
+  | git rev-parse HEAD                           | Displays full hash of current commit.                      | git rev-parse HEAD                         |
+  | git rev-parse --abbrev-ref HEAD              | Displays current branch name.                              | git rev-parse --abbrev-ref HEAD            |
+  | git reflog                                   | Displays recent changes to HEAD and local references.      | git reflog                                 |
+
+21. GIT CONFIGURATION
+
+  | COMMAND                                      | DESCRIPTION                                                | EXAMPLE                                         |
+  |----------------------------------------------|------------------------------------------------------------|-------------------------------------------------|
+  | git config --list                            | Displays all effective Git configuration.                  | git config --list                               |
+  | git config --global user.name "Name"         | Sets global Git username for all repositories.             | git config --global user.name "Prakash"         |
+  | git config --global user.email "email"       | Sets global Git email for all repositories.                | git config --global user.email "user@gmail.com" |
+  | git config user.name "Name"                  | Sets username for current repository only.                 | git config user.name "Prakash"                  |
+  | git config user.email "email"                | Sets email for current repository only.                    | git config user.email "user@gmail.com"          |
+  | git config --global init.defaultBranch main  | Sets main as default initial branch.                       | git config --global init.defaultBranch main     |
+  | git config --global --get user.name          | Displays globally configured username.                     | git config --global --get user.name             |
+  | git config --global --get user.email         | Displays globally configured email.                        | git config --global --get user.email            |
+  | git config --global --unset user.name        | Removes global username setting.                           | git config --global --unset user.name           |
+    
+22. MOST IMPORTANT DIFFERENCES – INTERVIEW REVISION
+
+  | COMPARISON       | FIRST COMMAND       | SECOND COMMAND       | MAIN DIFFERENCE                                   |
+  |------------------|---------------------|----------------------|---------------------------------------------------|
+  | Add              | git add .           | git add -A           | Current directory scope vs entire repository.     |
+  | Commit           | git commit -m       | git commit -am       | Uses staged changes vs stages tracked changes.    |
+  | Log              | git log             | git log --oneline    | Detailed vs compact commit history.               |
+  | Diff             | git diff            | git diff --staged    | Unstaged vs staged changes.                       |
+  | Branch           | git branch          | git switch           | Lists/manages branches vs switches branches.      |
+  | Merge            | git merge           | git rebase           | Combines histories vs replays commits.            |
+  | Remote           | git fetch           | git pull             | Downloads only vs downloads and integrates.       |
+  | Reset            | git reset           | git revert           | Moves branch history vs creates reversing commit. |
+  | Restore          | git restore         | git reset            | Restores files/staging vs can move branch history.|
+  | Stash            | git stash apply     | git stash pop        | Restores and keeps vs restores and removes.       |
+  | Push             | git push            | git push -u          | Pushes vs also sets upstream tracking.            |
+  | Tag              | git tag             | git tag -a           | Lightweight vs annotated tag.                     |
+
+23. DAILY GIT WORKFLOW – QUICK REFERENCE
+
+  | STEP | COMMAND                                      | PURPOSE                                      |
+  |------|----------------------------------------------|----------------------------------------------|
+  | 1    | git status                                   | Checks current changes.                      |
+  | 2    | git pull                                     | Gets latest remote changes.                  |
+  | 3    | git switch -c feature/login                  | Creates and switches to feature branch.      |
+  | 4    | git add .                                    | Stages project changes.                      |
+  | 5    | git diff --staged                            | Reviews staged changes before committing.    |
+  | 6    | git commit -m "feat: add login"              | Creates a commit with a meaningful message.  |
+  | 7    | git push -u origin feature/login             | Pushes feature branch and sets upstream.     |
+  | 8    | Create a Pull Request                        | Requests code review and merging.            |
+  | 9    | git switch main                              | Returns to main branch.                      |
+  | 10   | git pull                                     | Updates local main after merge.              |
+
+========================================================================================================================
+                                      END OF GIT MASTER REFERENCE
+========================================================================================================================

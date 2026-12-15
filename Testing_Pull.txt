@@ -1,3 +1,0 @@
-Pull testing . hello world
-here text is changed after git pull.
-good night man! sleep well.
