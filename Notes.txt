@@ -200,5 +200,3 @@ creat toaken in git account profile --> settings --> see the video.
             -> git branch -d dev - it will merge to currect branch and delete the provided branch (here dev).
             [caution]
                 -> git branch -D dev - it will merge to currect branch and delete the provided branch (here dev).
-
-
